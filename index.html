@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4"><title>The Collective Mind | CSET369</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body><div class="shell">
+  <header><a class="brand" href="#top"><span class="mark">CM</span><span>The Collective Mind</span></a><span class="course">CSET369 · TIME SERIES ANALYSIS</span></header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">A STUDENT TIME SERIES PROJECT</p>
+      <h1>How does public attention<br><em>change over time?</em></h1>
+      <p class="intro">Explore real daily Wikipedia page views, inspect the data, and compare classical forecasts with tuned XGBoost and LSTM models.</p>
+      <form id="search-form"><input id="topic-input" type="text" maxlength="100" placeholder="Try ChatGPT, Taylor Swift, or World Cup" required><button id="ask-button">Analyze topic</button></form>
+      <p class="hint">Uses one matching English Wikipedia article. The signal measures page views for that article only.</p>
+    </section>
+
+    <section class="brief grid2">
+      <article><p class="eyebrow">PROBLEM</p><h2>Headlines show what is happening. They don’t show the full attention pattern.</h2><p>We use daily page views to study how interest rises and falls, then check whether simple time-series models can predict a held-out period.</p></article>
+      <article><p class="eyebrow">MEASURABLE OBJECTIVES</p><h2>Compare a classical baseline with advanced forecasts</h2><p>Use at least 500 daily observations, inspect missing dates, then compare ARIMA, seasonal ARIMA, Holt-Winters, XGBoost, and LSTM with MAE, RMSE, and MAPE.</p></article>
+    </section>
+    <section class="brief grid2 secondary-brief">
+      <article><p class="eyebrow">SCOPE & USERS</p><h2>One article is a useful but limited attention signal</h2><p>Content and communication teams can inspect how traffic to one selected article changes. This does not count all public discussion or explain why attention changed.</p></article>
+      <article><p class="eyebrow">FEASIBILITY & RELATED SOURCES</p><h2>Public sources make a simple prototype possible</h2><p>Wikimedia provides a time-indexed view signal without a private API key. Google Trends offers a related search-interest measure. News headlines add context only and stay outside the models.</p></article>
+    </section>
+
+    <section class="workflow"><p class="eyebrow">WORKFLOW</p><div class="steps"><span>1 · Choose a topic</span><b>→</b><span>2 · Match an article</span><b>→</b><span>3 · Get daily data</span><b>→</b><span>4 · Tune on validation</span><b>→</b><span>5 · Compare final errors</span></div></section>
+    <div id="status" class="status hidden" role="status"></div>
+    <section id="results" class="hidden">
+      <div class="section-head"><div><p class="eyebrow">LIVE DATA ANALYSIS</p><h2 id="result-title"></h2><p id="result-note" class="muted"></p></div><a id="source-link" target="_blank" rel="noopener">Open source article ↗</a></div>
+      <div id="profile" class="profile"></div>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">NEWS CONTEXT · SEPARATE FROM THE MODEL</p><h3>Recent headlines</h3></div><span class="pill">Context only</span></div><ul id="news-list" class="news-list"></ul></section>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">PHASE 1 · EXPLORATORY ANALYSIS</p><h3>Daily page views over time</h3></div><span class="unit">Views per day</span></div><div id="series-chart" class="chart"></div><div class="chart-labels"><span id="date-start"></span><span id="date-end"></span></div><p id="eda-note" class="muted"></p></section>
+      <div class="grid2">
+        <section class="card"><p class="eyebrow">DATA QUALITY</p><h3>Missing daily records</h3><div id="missing-chart" class="missing-chart"></div><p id="missing-note" class="muted"></p></section>
+        <section class="card"><p class="eyebrow">DATA DISTRIBUTION</p><h3>How often each view range appears</h3><div id="histogram" class="histogram"></div><p class="muted">Bars divide the observed range into eight equal bands.</p></section>
+      </div>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">DATA SNAPSHOT</p><h3>First eight daily observations</h3></div><a id="download-csv" download="collective-mind-dataset.csv">Download CSV ↓</a></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Daily page views</th></tr></thead><tbody id="sample-rows"></tbody></table></div><p class="muted">Full series: about 730 daily records. The website checks the actual count before fitting models.</p></section>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">PHASE 2 · STATIONARITY CHECK</p><h3>Does the series keep a similar level and spread?</h3></div><span class="pill">Simple screening</span></div><div id="stationarity" class="stationarity"></div><p id="stationarity-note" class="muted"></p></section>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">PHASES 2–3 · MODEL COMPARISON</p><h3>Forecasts on a chronological holdout</h3></div><span id="split-note" class="pill"></span></div><div class="table-scroll"><table><thead><tr><th>Model</th><th>MAE ↓</th><th>RMSE ↓</th><th>MAPE % ↓</th></tr></thead><tbody id="model-rows"></tbody></table></div><p id="model-note" class="muted"></p></section>
+      <section class="card"><div class="card-head"><div><p class="eyebrow">30-DAY OUTLOOK</p><h3>Forecast from the best holdout RMSE</h3></div><span id="best-model" class="pill"></span></div><div id="forecast-chart" class="chart"></div><p id="trend-insight" class="muted"></p><div id="duration-result" class="stationarity"></div><p class="muted">The duration is a model estimate for this one article. It marks the first day forecast views fall below 20% of the recent 30-day peak. If they do not cross within 30 days, the site says so.</p><p class="muted">Holdout scores describe only the historical test period and do not guarantee future accuracy.</p></section>
+      <section class="grid2 final-grid">
+        <article class="card"><p class="eyebrow">SCOPE & LIMITS</p><h3>What this can support</h3><p>It can help a content or communication team inspect how one article’s public attention changed. It does not count all internet discussion or prove why views changed.</p><p class="muted">Headlines appear as context only. Missing values are interpolated for model fitting and reported separately.</p></article>
+        <article class="card"><p class="eyebrow">NEXT STEPS</p><h3>What to improve</h3><p>Repeat the comparison on more topics, run rolling-origin evaluation, and complete Prophet scoring on a machine where its Stan fit finishes reliably.</p><p class="muted">The stationarity screen is descriptive. ADF and KPSS are reported only when statsmodels is installed.</p></article>
+      </section>
+    </section>
+    <section class="references"><p class="eyebrow">PROJECT REFERENCES</p><p>Data: <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html" target="_blank" rel="noopener">Wikimedia Pageviews API</a> · License: <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html" target="_blank" rel="noopener">CC0 1.0</a> · <a href="datasets/ChatGPT_daily_pageviews_2024-10-26_to_2026-10-25.csv" download>Download the 730-row synopsis dataset</a> · Headlines: <a href="https://news.google.com/rss/" target="_blank" rel="noopener">Google News RSS</a></p><p>Methods: Dickey & Fuller (1979), <i>JASA</i> 74(366); Kwiatkowski et al. (1992), <i>Journal of Econometrics</i> 54; Winters (1960), <i>Management Science</i> 6(3); Gardner (1985), <i>Journal of Forecasting</i> 4(1); Hyndman & Koehler (2006), <i>International Journal of Forecasting</i> 22(4); Tashman (2000), <i>International Journal of Forecasting</i> 16(4); De Livera et al. (2011), <i>JASA</i> 106(496); Taylor & Letham (2018), <i>The American Statistician</i> 72(1). Books: Box et al. (2015); Hyndman & Athanasopoulos (2021).</p></section>
+    <footer><span>Vansh · S24CSEU1127 &nbsp;|&nbsp; Om Sharma · S24CSEU1125</span><span>Learning prototype · results depend on available source data</span></footer>
+  </main>
+</div><script src="app.js"></script></body></html>

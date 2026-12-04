@@ -1,0 +1,8 @@
+{
+  "name": "the-collective-mind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A transparent prototype for estimating how long online attention may persist.",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,216 @@
+{
+  "n": 730,
+  "initial_fit": 510,
+  "train": 584,
+  "validation": 74,
+  "test": 146,
+  "split": "70% fit / 10% validation / 20% final holdout",
+  "models": [
+    {
+      "name": "ARIMA(1,1,0)",
+      "family": "classical",
+      "mae": 31706.12,
+      "rmse": 38350.06,
+      "mape": 67.14
+    },
+    {
+      "name": "Seasonal ARIMA (weekly approximation)",
+      "family": "classical",
+      "mae": 32879.99,
+      "rmse": 39002.66,
+      "mape": 68.1
+    },
+    {
+      "name": "Holt-Winters additive (7-day season)",
+      "family": "classical",
+      "mae": 66329.54,
+      "rmse": 77973.14,
+      "mape": 137.87
+    },
+    {
+      "name": "XGBoost",
+      "family": "advanced",
+      "tuned_parameters": {
+        "max_depth": 2,
+        "n_estimators": 80,
+        "learning_rate": 0.03
+      },
+      "mae": 33127.24,
+      "rmse": 39536.41,
+      "mape": 70.11
+    },
+    {
+      "name": "LSTM",
+      "family": "advanced",
+      "tuned_parameters": {
+        "lookback": 28,
+        "hidden_size": 16,
+        "epochs": 50
+      },
+      "mae": 47596.39,
+      "rmse": 54928.61,
+      "mape": 101.34
+    }
+  ],
+  "tuning": {
+    "xgboost": [
+      {
+        "params": {
+          "max_depth": 2,
+          "n_estimators": 80,
+          "learning_rate": 0.03
+        },
+        "rmse": 36686.34
+      },
+      {
+        "params": {
+          "max_depth": 2,
+          "n_estimators": 80,
+          "learning_rate": 0.08
+        },
+        "rmse": 48106.84
+      },
+      {
+        "params": {
+          "max_depth": 2,
+          "n_estimators": 160,
+          "learning_rate": 0.03
+        },
+        "rmse": 47378.84
+      },
+      {
+        "params": {
+          "max_depth": 2,
+          "n_estimators": 160,
+          "learning_rate": 0.08
+        },
+        "rmse": 54601.75
+      },
+      {
+        "params": {
+          "max_depth": 3,
+          "n_estimators": 80,
+          "learning_rate": 0.03
+        },
+        "rmse": 47672.9
+      },
+      {
+        "params": {
+          "max_depth": 3,
+          "n_estimators": 80,
+          "learning_rate": 0.08
+        },
+        "rmse": 55531.62
+      },
+      {
+        "params": {
+          "max_depth": 3,
+          "n_estimators": 160,
+          "learning_rate": 0.03
+        },
+        "rmse": 61362.46
+      },
+      {
+        "params": {
+          "max_depth": 3,
+          "n_estimators": 160,
+          "learning_rate": 0.08
+        },
+        "rmse": 54193.37
+      }
+    ],
+    "lstm": [
+      {
+        "params": {
+          "lookback": 14,
+          "hidden_size": 8,
+          "epochs": 50
+        },
+        "rmse": 52199.67
+      },
+      {
+        "params": {
+          "lookback": 14,
+          "hidden_size": 16,
+          "epochs": 50
+        },
+        "rmse": 54076.33
+      },
+      {
+        "params": {
+          "lookback": 28,
+          "hidden_size": 8,
+          "epochs": 50
+        },
+        "rmse": 54488.88
+      },
+      {
+        "params": {
+          "lookback": 28,
+          "hidden_size": 16,
+          "epochs": 50
+        },
+        "rmse": 49548.86
+      }
+    ]
+  },
+  "validation_winners": {
+    "xgboost": {
+      "params": {
+        "max_depth": 2,
+        "n_estimators": 80,
+        "learning_rate": 0.03
+      },
+      "rmse": 36686.34
+    },
+    "lstm": {
+      "params": {
+        "lookback": 28,
+        "hidden_size": 16,
+        "epochs": 50
+      },
+      "rmse": 49548.86
+    }
+  },
+  "best_model": "ARIMA(1,1,0)",
+  "forecast30": {
+    "ARIMA(1,1,0)": [
+      71507.98978489912,
+      71356.32823826997,
+      71231.97910039556,
+      71106.19444676909,
+      70980.48524256537,
+      70854.77207280754,
+      70729.05911147568,
+      70603.34613918915,
+      70477.63316747837,
+      70351.92019573734,
+      70226.2072239979,
+      70100.49425225837,
+      69974.78128051884,
+      69849.06830877931,
+      69723.35533703979,
+      69597.64236530026,
+      69471.92939356073,
+      69346.2164218212,
+      69220.50345008167,
+      69094.79047834214,
+      68969.07750660261,
+      68843.36453486308,
+      68717.65156312355,
+      68591.93859138402,
+      68466.2256196445,
+      68340.51264790496,
+      68214.79967616544,
+      68089.0867044259,
+      67963.37373268638,
+      67837.66076094685
+    ]
+  },
+  "attention_threshold": 32665.6,
+  "attention_days": null,
+  "threshold_rule": "First forecast day below 20% of the observed maximum in the most recent 30 days; evaluated over a 30-day horizon.",
+  "dataset": "ChatGPT_daily_pageviews_2024-10-26_to_2026-10-25.csv",
+  "start": "2024-10-26",
+  "end": "2026-10-25"
+}
